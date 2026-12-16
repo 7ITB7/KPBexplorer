@@ -60,8 +60,8 @@ ACT.settr=el=>{const o=Sheet.top(); if(o&&o.mode==='alt') R.s.alt=el.dataset.tr;
 /* verse panel */
 ACT.verse=el=>openVerse(R.s.b,R.s.c,+el.dataset.v);
 function openVerse(b,c,v,tab){Sheet.open({title:refStr(b,c,v),tab:tab||'compare',b,c,v,render(el){
-  el.innerHTML=seg([['compare','Compare'],['words','Words'],['setting','First readers'],['links','Links'],['note','Note']],this.tab,'vtab')+'<div id="vp"></div>';
-  ({compare:vCompare,words:vWords,setting:vSetting,links:vLinks,note:vNote})[this.tab]($('#vp',el),b,c,v)}})}
+  el.innerHTML=seg([['compare','Compare'],['words','Words'],['setting','First readers'],['links','Links'],['trib','✦ Tribunal'],['dots','◦ Dots'],['note','Note']],this.tab,'vtab')+'<div id="vp"></div>';
+  ({compare:vCompare,words:vWords,setting:vSetting,links:vLinks,trib:vTribunal,dots:vDots,note:vNote})[this.tab]($('#vp',el),b,c,v)}})}
 ACT.vtab=el=>{Sheet.top().tab=el.dataset.k; Sheet.redraw()};
 
 function vCompare(el,b,c,v){

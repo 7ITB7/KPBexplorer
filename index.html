@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0b09">
+<meta name="theme-color" content="#14110d">
 <title>KP's Biblical History Explorer</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
@@ -13,9 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="KP History">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="app2.css">
 </head>
 <body>
 <header id="top">
@@ -24,7 +22,6 @@
   <button data-act="fs" data-d="1" aria-label="Larger text">A+</button>
   <button data-act="offline" aria-label="Use without internet" title="Use without internet"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
   <button data-act="theme" aria-label="Light or dark" title="Light or dark"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg></button>
-  <button data-act="aiset" class="aibtn" aria-label="AI settings" title="AI settings"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></button>
   <button data-act="guide" class="gbtn" aria-label="Guide: how every tool works"><span class="q">?</span>Guide</button>
 </header>
 <main>
@@ -37,7 +34,6 @@
     </div>
     <article id="rd-text"></article>
   </section>
-  <section id="v-dots" class="view"><div class="pad" id="dots"></div></section>
   <section id="v-map" class="view">
     <div id="map"></div>
     <div class="map-top" id="map-top"></div>
@@ -51,15 +47,14 @@
   <section id="v-lib" class="view"><div class="pad" id="lib"></div></section>
 </main>
 <nav id="tabs">
-  <button data-act="tab" data-t="read" class="on"><svg class="ti" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg><span class="tl2">Read</span></button>
-  <button data-act="tab" data-t="dots"><svg class="ti" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="15" r="2"/><path d="M6.4 15.4 10.7 7.7M13.8 7.1l4 6.2M7 17.3l10-1.9"/></svg><span class="tl2">Dots</span></button>
-  <button data-act="tab" data-t="map"><svg class="ti" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg><span class="tl2">Map</span></button>
-  <button data-act="tab" data-t="tree"><svg class="ti" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13 7 9M12 11l5-4"/><circle cx="12" cy="6" r="2.5"/><circle cx="6" cy="8" r="1.8"/><circle cx="18" cy="6" r="1.8"/></svg><span class="tl2">Tree</span></button>
-  <button data-act="tab" data-t="words"><svg class="ti" viewBox="0 0 24 24"><path d="M4 18 8.5 6 13 18M5.7 14h5.6"/><path d="M15 10.5c.6-1 1.6-1.5 2.8-1.5 1.7 0 2.7 1 2.7 2.6V18M20.5 13.8c-3.5 0-5.5.8-5.5 2.4 0 1.2.9 1.8 2 1.8 1.7 0 3.5-1.2 3.5-3.4"/></svg><span class="tl2">Words</span></button>
-  <button data-act="tab" data-t="codes"><svg class="ti" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/><path d="M10 12h4"/></svg><span class="tl2">Codes</span></button>
-  <button data-act="tab" data-t="sky"><svg class="ti" viewBox="0 0 24 24"><path d="M12 3.5l1.6 4.9 5.1.1-4.1 3 1.5 4.9L12 13.5l-4.1 2.9 1.5-4.9-4.1-3 5.1-.1z"/><path d="M19 18.5h.01M5 19.5h.01M20 5h.01"/></svg><span class="tl2">Sky</span></button>
-  <button data-act="tab" data-t="measure"><svg class="ti" viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2M5 13l1.5 1.5"/></svg><span class="tl2">Measure</span></button>
-  <button data-act="tab" data-t="lib"><svg class="ti" viewBox="0 0 24 24"><path d="M5 4v16M9 4v16M13 5l4 15M19 4.5l.5 15"/></svg><span class="tl2">Library</span></button>
+  <button data-act="tab" data-t="read" class="on"><span class="g">¶</span>Read</button>
+  <button data-act="tab" data-t="map"><span class="g">◍</span>Map</button>
+  <button data-act="tab" data-t="tree"><span class="g">ᛉ</span>Tree</button>
+  <button data-act="tab" data-t="words"><span class="g">Αα</span>Words</button>
+  <button data-act="tab" data-t="codes"><span class="g">א׳</span>Codes</button>
+  <button data-act="tab" data-t="sky"><span class="g">✶</span>Sky</button>
+  <button data-act="tab" data-t="measure"><span class="g">⇹</span>Measure</button>
+  <button data-act="tab" data-t="lib"><span class="g">❦</span>Library</button>
 </nav>
 <div id="sheet-bg" data-act="sheetclose"></div>
 <div id="sheet" role="dialog"><div id="sheet-head"></div><div id="sheet-body"></div></div>
@@ -87,8 +82,6 @@
 <script src="js/library.js"></script>
 <script src="js/offline.js"></script>
 <script src="js/guide.js"></script>
-<script src="js/ai.js"></script>
-<script src="js/dots.js"></script>
 <script>boot()</script>
 </body>
 </html>

@@ -3,13 +3,12 @@
    shell: the app itself, served from cache at once and refreshed in the background.
    data:  Bible texts, dictionary, interlinear. Static, so cache-first; kept for good.
    ext:   images and map tiles from other sites. Cache-first, trimmed to the newest MAX_EXT. */
-const V='v4';
+const V='v5';
 const SHELL='chaqar-shell-'+V, DATA='chaqar-data', EXT='chaqar-ext', MAX_EXT=900;
 const SHELL_FILES=['./','index.html','app.css','manifest.json','meta.js','icon.svg','icon-180.png','icon-192.png','icon-512.png',
- 'app2.css','vendor/fonts.css','vendor/fonts/CormorantGaramond-italic-latin-500.woff2','vendor/fonts/CormorantGaramond-italic-latin-ext-500.woff2','vendor/fonts/CormorantGaramond-normal-latin-500_700.woff2','vendor/fonts/CormorantGaramond-normal-latin-ext-500_700.woff2','vendor/fonts/EBGaramond-italic-latin-400_600.woff2','vendor/fonts/EBGaramond-italic-latin-ext-400_600.woff2','vendor/fonts/EBGaramond-normal-latin-400_700.woff2','vendor/fonts/EBGaramond-normal-latin-ext-400_700.woff2','vendor/fonts/Geist-normal-latin-400_600.woff2','vendor/fonts/Geist-normal-latin-ext-400_600.woff2','vendor/fonts/GeistMono-normal-latin-400.woff2','vendor/fonts/GeistMono-normal-latin-500.woff2','vendor/fonts/GeistMono-normal-latin-ext-400.woff2','vendor/fonts/GeistMono-normal-latin-ext-500.woff2',
  'vendor/maplibre-gl.css','vendor/maplibre-gl.js','vendor/astronomy.js','vendor/three.js',
  'js/core.js','js/issues.js','js/catalog.js','js/history.js','js/read.js','js/words.js','js/context.js','js/map.js','js/codes.js','js/sky.js',
- 'js/patterns.js','js/tree.js','js/tree3d.js','js/lineage-data.js','js/lineage.js','js/measure.js','js/library.js','js/offline.js','js/guide.js','js/ai.js','js/dots.js',
+ 'js/patterns.js','js/tree.js','js/tree3d.js','js/lineage-data.js','js/lineage.js','js/measure.js','js/library.js','js/offline.js','js/guide.js',
  /* small data every tab needs */
  'data/hebmap.json','data/places.json','data/sky.json','data/succession.json','data/paintings.json','data/variants.json','data/manuscripts.json','data/tree3d.json','data/books.json','data/kjvwords.json'];
 
@@ -27,8 +26,6 @@ self.addEventListener('fetch',e=>{
   const u=new URL(req.url);
   if(u.origin===location.origin){
     const p=u.pathname;
-    /* the classic copy of the app runs straight from the network (its data and vendor files still come through below) */
-    if(p.includes('/classic/')) return;
     if(p.includes('/data/')&&!SHELL_FILES.some(f=>f.startsWith('data/')&&p.endsWith(f))){
       /* cache-first */
       e.respondWith(caches.open(DATA).then(async c=>{const hit=await c.match(req,{ignoreSearch:true}); if(hit) return hit;

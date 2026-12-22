@@ -1,0 +1,18 @@
+'use strict';
+/* The 3D button in the top bar: one place that opens every 3D view. */
+const CUBE='<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
+const HUB3=[
+  ['stand','Stand there','Stand on the real ground of a Bible place, under the real sky of any night in history.','standhub'],
+  ['tower','Tower of years','The lands lie flat and time goes up. Follow each life as a thread through the empires around it.','tower3'],
+  ['tab','The Tabernacle','Walk in from the gate to the ark. Every part shows its verse.','walk3','tab'],
+  ['tem','Solomon’s Temple','Bronze pillars, gold walls, and wings that reach from wall to wall.','walk3','tem'],
+  ['ark','Noah’s Ark','Three hundred cubits, three decks, one door.','walk3','ark'],
+  ['threads','Threads','The whole Bible as a ring, with its cross-references strung across it.','threads3']];
+ACT.hub3=()=>{ Store.set('hub3',1); const b=$('#top .b3'); if(b) b.classList.remove('new'); Sheet.open({title:'3D views',full:true,render(el){ el.innerHTML=`<div class="h3g">${HUB3.map(h=>`<button class="h3c" data-act="${h[3]}" ${h[4]?`data-id="${h[4]}"`:''}><img src="data/3d/t-${h[0]}.jpg" alt="" loading="lazy" width="360" height="270"><span><b>${esc(h[1])}</b><small>${esc(h[2])}</small></span></button>`).join('')}</div>
+  <div class="lbl" style="margin:20px 0 6px">Skies of scripture, from the ground</div>${SIGNS.map((s,i)=>`<button class="li" data-act="sign3" data-i="${i}"><h3>${esc(s[0])}<small>${esc(dotStr(s[1]))}</small></h3></button>`).join('')}
+  <p class="note" style="margin-top:16px">Each view has an ⓘ at the top right that says what is real, what is worked out and what is a guess.</p>` }}) };
+ACT.standhub=()=>standAt(31.7785,35.2453,'Mount of Olives',{yaw:-1.75,h:17.0});
+const go3=(act,txt,sub,x)=>`<button class="go3" data-act="${act}" ${x||''}>${CUBE}<span><b>${txt}</b><small>${sub}</small></span><i>›</i></button>`;
+{ const b=document.createElement('button'); b.className='b3'+(Store.get('hub3',0)?'':' new'); b.dataset.act='hub3'; b.setAttribute('aria-label','3D views'); b.title='3D views'; b.innerHTML=CUBE; $('#top .gbtn').before(b) }
+/* keep the packed places for use with no signal, once the app has settled */
+if('caches' in window&&window.isSecureContext&&!(navigator.connection&&navigator.connection.saveData)) setTimeout(async()=>{ try{const c=await caches.open('chaqar-data'); for(const p of STP){const u=new URL('data/3d/ground/'+p[3]+'.bin',location.href).href; if(!await c.match(u)){const r=await fetch(u); if(r.ok&&!await c.match(u)) await c.put(u,r)}} }catch(e){} },9000);

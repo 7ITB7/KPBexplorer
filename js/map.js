@@ -37,6 +37,7 @@ async function initMap(){
   catch(e){$('#map-card').innerHTML='<div class="t">This browser could not start the 3D map.</div><div class="d">It needs WebGL. Try Chrome or Safari.</div>'; _mi=null; return}
   await new Promise(r=>map.on('load',r));
   try{map.setTerrain({source:'dem',exaggeration:1.5})}catch(e){}
+  try{map.setSky({'sky-color':'#3f78b5','horizon-color':'#d9e6ee','fog-color':'#dfe6e4','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.82})}catch(e){}
   map.setPadding({top:50,bottom:190,left:0,right:0});
   const empty={type:'FeatureCollection',features:[]};
   map.addSource('emp',{type:'geojson',data:empty});
@@ -151,7 +152,7 @@ function drawDisputed(doFit){
   if(doFit){ if(k<0) fit(d.c.map(c=>[c[1],c[2]]),11); else M.map.flyTo({center:[d.c[k][2],d.c[k][1]],zoom:Math.max(M.map.getZoom(),M.tilt?11.5:9),pitch:M.tilt?62:0,duration:1000}) }
   const c=k>=0?d.c[k]:null;
   $('#map-card').innerHTML=(c?`<div class="t">${String.fromCharCode(65+k)}. ${esc(c[0])}</div><div class="d" style="max-height:9em"><b style="color:#9fd6bd">For:</b> ${esc(c[3])}<br><b style="color:#f0a48e">Against:</b> ${esc(c[4])}<span id="delev"></span></div>`:`<div class="t">${esc(d.t)} ${dim('· '+esc(dotStr(d.ref)))}</div><div class="d">${esc(d.x)} Tap a letter, or step through with the arrows.</div>`)+
-  `<div class="ctl"><button data-act="mds" data-d="-1">‹</button><button data-act="mds" data-d="1">›</button><span style="flex:1;font-family:var(--sans);font-size:12px;color:#b9ad93;text-align:center">${k<0?d.c.length+' candidates':(k+1)+' of '+d.c.length}</span>${c?`<button data-act="mdview" style="width:auto;padding:0 12px;border-radius:21px;font-size:12.5px">View from here</button>`:''}<button data-act="goref" data-ref="${d.ref}" aria-label="Read">¶</button></div>`;
+  `<div class="ctl"><button data-act="mds" data-d="-1">‹</button><button data-act="mds" data-d="1">›</button><span style="flex:1;font-family:var(--sans);font-size:12px;color:#b9ad93;text-align:center">${k<0?d.c.length+' candidates':(k+1)+' of '+d.c.length}</span>${c?`<button data-act="mdview" style="width:auto;padding:0 12px;border-radius:21px;font-size:12.5px">View from here</button><button data-act="standll" data-la="${c[1]}" data-lo="${c[2]}" data-n="${esc(c[0])}" style="width:auto;padding:0 12px;border-radius:21px;font-size:12.5px">Stand here</button>`:''}<button data-act="goref" data-ref="${d.ref}" aria-label="Read">¶</button></div>`;
   if(c) DEM.at(c[1],c[2],11).then(e=>{const x=$('#delev'); if(e!=null&&x&&M.di===k) x.innerHTML=`<br>Elevation here: ${ft(e)}.`});
 }
 ACT.mds=el=>{const n=M.dz.c.length; M.di=((M.di<0&&+el.dataset.d<0?0:M.di)+(+el.dataset.d)+n)%n; drawMap(true)};
@@ -208,7 +209,7 @@ async function viewshed(la,lo,name){
   names.slice(0,8).forEach(s=>label(M.P[s[3]].la,M.P[s[3]].lo,s[1],null,()=>placeSheet(s[3])));
   M.map.fitBounds([[c1[1]+ (c2[1]-c1[1])*.2,c2[0]+(c1[0]-c2[0])*.2],[c2[1]-(c2[1]-c1[1])*.2,c1[0]-(c1[0]-c2[0])*.2]],{padding:PADB,duration:900,pitch:M.tilt?55:0});
   card.innerHTML=`<div class="t">The view from ${esc(name||'here')}</div><div class="d" style="max-height:9.5em">Standing at ${ft(h0-1.8)}. Gold ground is in direct line of sight on a perfectly clear day; dark ground is hidden by hills or the curve of the earth. Terrain detail is about 140 yards, so buildings and small rises are not counted. Farthest ground in view: <b style="color:#ffd36b">${far>Rr*mpp*.96?'beyond '+Math.round(Rr*mpp/MI)+' mi (the edge of this calculation)':Math.round(far/MI)+' mi'}</b>.<br>${names.length?'Bible places in view: '+names.map(s=>esc(s[1])+' ('+Math.round(s[2]/MI)+' mi)').join(' · '):'No mapped Bible places in view.'}</div>
-  <div class="ctl"><button data-act="mview2" style="width:auto;padding:0 14px;border-radius:21px;font-size:13px">Try another spot</button><button data-act="mtoolx" style="width:auto;padding:0 14px;border-radius:21px;font-size:13px">Done</button></div>`;
+  <div class="ctl"><button class="go" data-act="standll" data-la="${la}" data-lo="${lo}" data-n="${esc(name||'This spot')}" style="width:auto;padding:0 14px;border-radius:21px;font-size:13px">Stand here</button><button data-act="mview2" style="width:auto;padding:0 14px;border-radius:21px;font-size:13px">Try another spot</button><button data-act="mtoolx" style="width:auto;padding:0 14px;border-radius:21px;font-size:13px">Done</button></div>`;
   M.map.getCanvas().style.cursor='crosshair';
 }
 ACT.mview2=()=>{clearMarks(); startTool('view',['What can you see from here?','Tap the spot where you want to stand.'])};
@@ -220,7 +221,7 @@ function placeSheet(i){const p=M.P[i]; stopPlay();
     let refs=p.v; const inBook=M.mode==='book'&&per[BI[M.b]]; if(inBook&&!o.all) refs=p.v.filter(x=>Math.floor(x/1e6)===BI[M.b]);
     let h=`<div class="lbl">${esc(p.t)} · ${p.v.length} mention${p.v.length===1?'':'s'}</div><p class="def" style="margin:8px 0 4px">${p.m?'Identified with <b>'+esc(p.m)+'</b>. ':''}${conf(p.c)}.<span id="pelev"></span></p>
     <p class="sub" style="margin-bottom:10px">${p.la.toFixed(3)}°, ${p.lo.toFixed(3)}° · <a href="https://www.google.com/maps/@${p.la},${p.lo},3000m/data=!3m1!1e3" target="_blank" rel="noopener">Open in Google Maps</a></p>
-    <div class="row" style="margin-bottom:6px"><button class="btn sm" data-act="pzoom" data-i="${i}">Fly to the site in 3D</button><button class="btn sm" data-act="pview" data-i="${i}">What can you see from here?</button>${inBook?`<button class="btn sm" data-act="pall">${o.all?'Only '+esc(bname(M.b)):'All books'}</button>`:''}</div>
+    <div class="row" style="margin-bottom:6px"><button class="btn sm pri" data-act="stand" data-i="${i}">Stand here in 3D</button><button class="btn sm" data-act="pzoom" data-i="${i}">Fly to the site in 3D</button><button class="btn sm" data-act="pview" data-i="${i}">What can you see from here?</button>${inBook?`<button class="btn sm" data-act="pall">${o.all?'Only '+esc(bname(M.b)):'All books'}</button>`:''}</div>
     <div class="chips" style="margin:10px 0 6px">`+Object.keys(per).slice(0,30).map(b=>`<span class="tag">${esc(BOOKS[b][0])} ${per[b]}</span>`).join('')+'</div>';
     h+=refs.slice(0,o.shown).map((x,k)=>{const r=unpack(x); return `<button class="ref" data-act="goref" data-ref="${r.b}.${r.c}.${r.v}"><b>${esc(refStr(r.b,r.c,r.v))}</b><span id="pv${k}">…</span></button>`}).join('')+(refs.length>o.shown?`<button class="btn" data-act="pmore" style="width:100%;margin-top:12px">Show more (${refs.length-o.shown})</button>`:'');
     el.innerHTML=h; refs.slice(0,o.shown).forEach((x,k)=>{const r=unpack(x); verseText('KJV',r.b,r.c,r.v).then(t=>{const s=$('#pv'+k); if(s) s.textContent=t})});
@@ -247,7 +248,7 @@ function drawTime(doFit){
   $('#map-card').innerHTML=`<div class="t"><b style="color:#ffd36b;font-weight:400;font-size:22px">${yrTxt(y)}</b> ${ev?dim('· '+yrTxt(ev[0])+': '+esc(ev[1])):''}</div>
   <div class="d" style="max-height:5.6em">${ppl.length?'<b style="color:#ece2cc">'+[...new Set(ppl.map(p=>p[0]))].map(esc).join(' · ')+'</b>':'No one from the timeline is placed in this year.'}<br>${names.length?'Powers: '+emps.filter((e,i)=>emps.findIndex(x=>x[0]===e[0])===i).map(e=>`<span style="color:${e[1]}">■</span> ${esc(e[0])}`).join(' &nbsp;'):''}</div>
   <div class="ctl"><button data-act="myr" data-d="-1">‹</button><input type="range" min="-2180" max="100" step="5" value="${y}" data-inp="myrs" aria-label="Year"><button data-act="myr" data-d="1">›</button><button class="go" data-act="mtplay">${M.timer?'❚❚':'▶'}</button></div>
-  <div class="map-eras">${ERAS.map(e=>`<button data-act="mera" data-y="${e[1]}">${esc(e[0])}</button>`).join('')}<button data-act="mtinfo">About the dates</button></div>`;
+  <div class="map-eras"><button data-act="tower3" style="color:#ffd36b;border-color:#ffd36b">3D tower</button>${ERAS.map(e=>`<button data-act="mera" data-y="${e[1]}">${esc(e[0])}</button>`).join('')}<button data-act="mtinfo">About the dates</button></div>`;
 }
 function setYr(y,doFit){ if(y===0) y=1; M.yr=Math.max(-2180,Math.min(100,y)); clearMarks(); drawTime(doFit) }
 ACT.myrs=el=>{stopPlay(); M.yr=+el.value||1; clearMarks(); const keep=document.activeElement; drawTimeLight()};

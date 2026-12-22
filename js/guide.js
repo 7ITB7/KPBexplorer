@@ -36,6 +36,7 @@ const GLINK={
   'tree.3d':()=>{Store.set('treemode','3d'); go('tree')},
   'offline':()=>ACT.offline()
 };
+Object.assign(GLINK,{'3d.stand':()=>ACT.standhub(),'3d.tower':()=>ACT.tower3(),'3d.tab':()=>x3Open(WALK,{id:'tab',at:0}),'3d.tem':()=>x3Open(WALK,{id:'tem',at:0}),'3d.ark':()=>x3Open(WALK,{id:'ark',at:0}),'3d.threads':()=>ACT.threads3(),'3d.signs':()=>ACT.stsigns(),'3d.hub':()=>ACT.hub3()});
 const gWords=gSub('words','words',k=>W.tab=k,()=>renderWords()),
       gCodes=gSub('codes','codes',k=>C.tab=k,()=>renderCodes()),
       gSky=gSub('sky','sky',k=>SK.tab=k,()=>renderSky()),
@@ -122,6 +123,15 @@ function gData(){
     gT('Lost books',`Complete texts you can read right here: 1 Enoch, Jubilees, the Apocrypha, early church writings and more.`,'lib.x','apocrypha enoch jubilees pseudepigrapha extra banned books'),
     gT('Dead Sea Scrolls',`What each major scroll is, links to the official photographs, what each one changed, and the Qumran books you can read here (1 Enoch, Jubilees, Tobit, Psalm 151).`,'lib.dss','qumran scrolls'),
     gT('Nag Hammadi',`The books buried in Egypt and found in 1945, listed codex by codex. The Gospels of Thomas, Philip and Truth, plus the Gospels of Mary and Judas, can be read here.`,'lib.nh','gnostic gospels thomas judas mary')
+  ]},
+  {id:'3d',g:'◆',n:'3D views',s:'Places, years, buildings and cross-references that you can step into. The cube button in the top bar opens them all.',items:[
+    gT('Stand there',`The real ground of any of the Bible’s mapped places, at true scale, under the real sky of the day and hour you choose. Drag to look around, pinch to zoom, ▶ runs the hours. <b>Look at</b> turns you to the moon, a planet, one of the twelve, or a town you could see from there. <b>On foot</b> lifts you to 500 and 3,000 feet. Eighteen places work with no signal.`,'3d.stand','terrain landscape horizon planetarium view first person'),
+    gT('Skies of scripture',`The Exodus moon, Joshua’s eclipse, the star of Bethlehem and the others, each seen from the ground where it was seen.`,'3d.signs','eclipse star bethlehem blood moon',{sub:1}),
+    gT('Tower of years',`The Bible lands lie flat and time goes straight up, 2180 BC to AD 100. A life is a thread that rises while someone stays and slants when they move. An empire is a block as tall as it lasted. Tap a name to follow it and see who was in the same place at the same time.`,'3d.tower','timeline history empires people years cube'),
+    gT('Walk inside: the Tabernacle',`From the gate to the ark of the covenant. Use ‹ and › for the stops, or tap the floor to walk. Tap anything to see its verse and size. <b>Text only</b> removes every guess. <b>Cut open</b> slices the model in half. <b>Evening</b> lights the lamps.`,'3d.tab','tabernacle ark covenant model tour veil lampstand'),
+    gT('Walk inside: Solomon’s Temple',`The two bronze pillars, the sea on twelve oxen, the gold-covered walls and the great cherubim.`,'3d.tem','temple solomon jachin boaz cherubim',{sub:1}),
+    gT('Walk inside: Noah’s Ark',`Outside, through the door, and along all three decks.`,'3d.ark','noah ark flood decks',{sub:1}),
+    gT('Threads',`Every chapter of the Bible in a ring, with cross-references as threads of light. Tap a chapter to pull out its own, tap where one lands to follow it, and your trail stays lit. <b>See the verses</b> lists each pair side by side.`,'3d.threads','cross references connections network links dots')
   ]},
   {id:'set',g:'⚙',n:'Top bar and offline',s:'The buttons at the top of the screen, and using the app with no signal.',items:[
     gT(`<button class="gk" data-act="fs" data-d="-1" aria-label="Smaller text">A−</button><button class="gk" data-act="fs" data-d="1" aria-label="Larger text">A+</button> Text size`,`Smaller or larger text. You can try them right here.`,'','font bigger smaller zoom'),

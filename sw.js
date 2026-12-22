@@ -3,12 +3,13 @@
    shell: the app itself, served from cache at once and refreshed in the background.
    data:  Bible texts, dictionary, interlinear. Static, so cache-first; kept for good.
    ext:   images and map tiles from other sites. Cache-first, trimmed to the newest MAX_EXT. */
-const V='v5';
+const V='v6';
 const SHELL='chaqar-shell-'+V, DATA='chaqar-data', EXT='chaqar-ext', MAX_EXT=900;
 const SHELL_FILES=['./','index.html','app.css','manifest.json','meta.js','icon.svg','icon-180.png','icon-192.png','icon-512.png',
  'vendor/maplibre-gl.css','vendor/maplibre-gl.js','vendor/astronomy.js','vendor/three.js',
  'js/core.js','js/issues.js','js/catalog.js','js/history.js','js/read.js','js/words.js','js/context.js','js/map.js','js/codes.js','js/sky.js',
- 'js/patterns.js','js/tree.js','js/tree3d.js','js/lineage-data.js','js/lineage.js','js/measure.js','js/library.js','js/offline.js','js/guide.js',
+ 'js/patterns.js','js/tree.js','js/tree3d.js','js/lineage-data.js','js/lineage.js','js/measure.js','js/library.js','js/offline.js','js/stage.js','js/stand.js','js/tower.js','js/walk.js','js/threads.js','js/hub.js','js/guide.js',
+ 'data/3d/relief.jpg','data/3d/relief.bin','data/3d/threads.bin','data/3d/ground/olives.bin','data/3d/t-stand.jpg','data/3d/t-tower.jpg','data/3d/t-tab.jpg','data/3d/t-tem.jpg','data/3d/t-ark.jpg','data/3d/t-threads.jpg',
  /* small data every tab needs */
  'data/hebmap.json','data/places.json','data/sky.json','data/succession.json','data/paintings.json','data/variants.json','data/manuscripts.json','data/tree3d.json','data/books.json','data/kjvwords.json'];
 
@@ -16,7 +17,11 @@ self.addEventListener('install',e=>{
   e.waitUntil(caches.open(SHELL).then(c=>Promise.all(SHELL_FILES.map(f=>c.add(new Request(f,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('chaqar-shell-')&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil((async()=>{ const old=(await caches.keys()).filter(k=>k.startsWith('chaqar-shell-')&&k!==SHELL);
+    await Promise.all(old.map(k=>caches.delete(k))); await self.clients.claim();
+    /* coming from an older version: reload the open page once, so the new one shows without closing the app */
+    if(old.length) for(const c of await self.clients.matchAll({type:'window'})) if(!new URL(c.url).pathname.includes('/classic/')) c.navigate(c.url).catch(()=>{});
+  })());
 });
 
 async function trim(){const c=await caches.open(EXT), ks=await c.keys(); for(let i=0;i<ks.length-MAX_EXT;i++) await c.delete(ks[i])}
@@ -26,6 +31,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(req.url);
   if(u.origin===location.origin){
     const p=u.pathname;
+    if(p.includes('/classic/')) return; /* the version before the 3D views looks after itself */
     if(p.includes('/data/')&&!SHELL_FILES.some(f=>f.startsWith('data/')&&p.endsWith(f))){
       /* cache-first */
       e.respondWith(caches.open(DATA).then(async c=>{const hit=await c.match(req,{ignoreSearch:true}); if(hit) return hit;

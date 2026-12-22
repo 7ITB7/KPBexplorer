@@ -152,7 +152,7 @@ talent:{n:'A talent of gold',k:'s',r:'EXO.25.39',info:()=>[`About 34 kg (${mfW(3
 omer:{n:'An omer of manna',k:'s',r:'EXO.16.16',info:()=>[`One omer per person per day: about 2.2 litres (${MS.met?'2.2 L':'2.3 quarts'}), shown next to a gallon jug.`,`For 2.4 million people that is about ${MS.met?'5.3 million litres':'1.4 million gallons'} a day: two Olympic swimming pools, every morning.`]}};
 const M3={};
 function msThing(b){ const t=MTHING[MS.thing];
-  b.innerHTML=`<div class="ms-strip">${Object.entries(MTHING).map(([k,v])=>`<button class="btn sm${k===MS.thing?' pri':''}" data-act="mthing" data-k="${k}">${esc(v.n)}</button>`).join('')}</div>
+  b.innerHTML=go3('wkwhich','Walk inside','The Tabernacle, Solomon’s Temple and Noah’s Ark in 3D')+`<div class="ms-strip">${Object.entries(MTHING).map(([k,v])=>`<button class="btn sm${k===MS.thing?' pri':''}" data-act="mthing" data-k="${k}">${esc(v.n)}</button>`).join('')}</div>
   <div id="ms-3d"><div id="ms-lab"></div><p class="ms-hint">Drag to turn · pinch to zoom</p></div>
   <div class="ms-card"><h3>${esc(t.n)} ${mB(t.k)}</h3>${t.info(mu()).map(x=>`<p>${esc(x)}</p>`).join('')}<p class="ms-you">Drawn as simple shapes at true size, not as a reconstruction of how they looked.</p><div class="row">${mV(t.r)}</div></div>`;
   try{ ms3d() }catch(e){ console.error(e); $('#ms-3d').innerHTML='<p class="note">This browser could not start the 3D view.</p>' } }

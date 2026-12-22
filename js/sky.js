@@ -71,7 +71,7 @@ function sSky(el){
   <div style="margin:10px 0 2px" class="row"><span class="lbl" id="sky-tl" style="width:88px"></span><input type="range" id="sky-h" min="0" max="23.9" step="0.1" value="${c.h.toFixed(1)}" data-inp="skhour" style="flex:1;accent-color:var(--red);height:36px"></div>
   <div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="sknow">Now</button><button class="btn sm" data-act="skstep" data-d="-30">− month</button><button class="btn sm" data-act="skstep" data-d="30">+ month</button><button class="btn sm pri" data-act="skplay" id="sky-play">▶ Run the night</button></div>
   <canvas id="skyc" style="display:block;width:100%;max-width:560px;margin:0 auto;border-radius:50%;touch-action:manipulation"></canvas>
-  <div id="sky-cap" style="margin-top:12px"></div>
+  <div id="sky-cap" style="margin-top:12px"></div>${go3('standsky','Stand under this sky','The same moment in 3D, from the real ground')}
   <p class="note">You are looking straight up: north at the top, east on the left. The gold line is the ecliptic, the sun's yearly road, and the twelve constellations along it are the Mazzaroth. Step a month at a time at the same hour to watch them brought out "in season." Dates before 1582 use the Julian calendar. Clock time is local sun time.</p>`;
   $('#skyc').addEventListener('click',skyTap); drawSky();
 }
@@ -200,7 +200,7 @@ const SIGNS=[
 ];
 function sSigns(el){
   el.innerHTML=`<div class="prose" style="font-size:15.5px"><p>Places where the Bible points at the sky, set beside what was really overhead. Every sky here is calculated, so you can check each claim yourself.</p></div>`+
-  SIGNS.map((s,i)=>`<div class="card" style="cursor:default"><span class="lbl">${esc(dotStr(s[1]))}</span><h3>${esc(s[0])}</h3><p style="color:var(--ink)">${esc(s[2])}</p><p>${esc(s[5])}</p><div class="row" style="margin-top:10px"><button class="btn sm pri" data-act="sigsky" data-i="${i}">See that sky</button><button class="btn sm" data-act="goref" data-ref="${s[1]}">Read the verse</button></div></div>`).join('')+
+  SIGNS.map((s,i)=>`<div class="card" style="cursor:default"><span class="lbl">${esc(dotStr(s[1]))}</span><h3>${esc(s[0])}</h3><p style="color:var(--ink)">${esc(s[2])}</p><p>${esc(s[5])}</p><div class="row" style="margin-top:10px"><button class="btn sm pri" data-act="sign3" data-i="${i}">Stand under it in 3D</button><button class="btn sm" data-act="sigsky" data-i="${i}">Sky chart</button><button class="btn sm" data-act="goref" data-ref="${s[1]}">Read the verse</button></div></div>`).join('')+
   `<p class="note">Sky positions come from a modern planetary model and are reliable to a fraction of a degree across these dates. Clock times for ancient eclipses can be off by a few minutes, because the earth's rotation has slowed by an amount that is not known exactly.</p>`;
 }
 ACT.sigsky=el=>{const s=SIGNS[+el.dataset.i], a=s[3], pl=a[4], y=a[0]==='y'?calJd(Date.now()/86400000+2440587.5).y:a[0]; setSky(jdCal(y,a[1],a[2],a[3])-SKPLACES[pl][2]/360,pl,s[4])};

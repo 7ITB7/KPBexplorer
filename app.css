@@ -533,3 +533,4 @@ body.has3d #sheet,body.has3d #toast{z-index:1001}
 @media (max-width:425px){#top button{width:33px}#top .gbtn{margin-left:4px;padding:0 9px 0 4px;gap:5px}#top .mark{gap:7px}#top .mark .mk2{padding-left:7px;letter-spacing:.18em}}
 @media (max-width:392px){#top{padding-left:11px;padding-right:7px;gap:0}#top button{width:30px}#top .gbtn{width:auto;padding:0 8px 0 4px;gap:4px;font-size:12px}#top .mark{gap:6px}#top .mark .mk2{padding-left:6px;letter-spacing:.1em}}
 #top .gbtn{width:auto}
+.h3c{display:flex;flex-direction:column;justify-content:flex-start}

@@ -3,7 +3,7 @@
    shell: the app itself, served from cache at once and refreshed in the background.
    data:  Bible texts, dictionary, interlinear. Static, so cache-first; kept for good.
    ext:   images and map tiles from other sites. Cache-first, trimmed to the newest MAX_EXT. */
-const V='v6';
+const V='v7';
 const SHELL='chaqar-shell-'+V, DATA='chaqar-data', EXT='chaqar-ext', MAX_EXT=900;
 const SHELL_FILES=['./','index.html','app.css','manifest.json','meta.js','icon.svg','icon-180.png','icon-192.png','icon-512.png',
  'vendor/maplibre-gl.css','vendor/maplibre-gl.js','vendor/astronomy.js','vendor/three.js',

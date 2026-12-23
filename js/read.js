@@ -90,7 +90,7 @@ async function vLinks(el,b,c,v){
   const list=x&&x[c+':'+v]||[], pk=pack(b,c,v); let h='';
   const pl=[]; (P||[]).forEach((p,i)=>{if(p.v.includes(pk)) pl.push(i)});
   if(pl.length) h+=`<div class="lbl" style="margin-bottom:8px">Places in this verse</div><div class="chips" style="margin-bottom:18px">`+pl.map(i=>`<button class="chip" data-act="mapplace" data-i="${i}">◍ ${esc(P[i].n)}</button>`).join('')+'</div>';
-  if(BI[b]<66) h+=go3('threads3','See this chapter’s threads',refStr(b,c)+' and every chapter it is tied to, in 3D',`data-b="${b}" data-c="${c}"`); h+=`<div class="lbl">Cross-references</div>`;
+  if(b==='REV'&&c>20) h+=go3('city3','See this city on the Earth','Its full size in 3D, 1,379 miles each way'); if(b==='GEN'&&c>5&&c<9) h+=go3('flood3','Raise the flood','Day by day over the real mountains, in 3D'); if(BI[b]<66) h+=go3('threads3','See this chapter’s threads',refStr(b,c)+' and every chapter it is tied to, in 3D',`data-b="${b}" data-c="${c}"`); h+=`<div class="lbl">Cross-references</div>`;
   if(!list.length) h+='<p class="note">No cross-references on file for this verse.</p>';
   h+=list.map((r,i)=>`<button class="ref" data-act="goref" data-ref="${r}"><b>${esc(dotStr(r))}</b><span id="xr${i}">…</span></button>`).join('');
   el.innerHTML=h;

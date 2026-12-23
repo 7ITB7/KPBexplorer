@@ -97,7 +97,7 @@ function msLocBar(){ return `<div class="ms-loc"><button class="btn sm pri" data
 function msDrop(id){ if(!MS.map) return; MS.obj=id; const o=MOBJ[id], fc=msFeatures(id); MS.map.getSource('ms').setData(fc); const c=MS.loc||JERU;
   const u=mu(); msMarks([[c,o.n,'',[0,-34]]].concat(o.cmp?[[msGeo(c,-134,-(50*u/2+44+14)),'Titanic','red']]:[]));
   msFit(fc,o.pitch,id==='newjer'?20:60);
-  $('#ms-info').innerHTML=`<div class="ms-card"><h3>${esc(o.n)} ${mB(o.k)}</h3>${o.info(mu()).map(t=>`<p>${esc(t)}</p>`).join('')}${id!=='newjer'&&id!=='exodus'&&id!=='quail'?'<p class="ms-you">The thin blue post beside it is you, at your height.</p>':''}<div class="row">${mV(o.r)}</div></div>` }
+  $('#ms-info').innerHTML=`<div class="ms-card"><h3>${esc(o.n)} ${mB(o.k)}</h3>${o.info(mu()).map(t=>`<p>${esc(t)}</p>`).join('')}${id==='newjer'?go3('city3','See it standing on the Earth','The full height, from space and from the ground'):''}${id!=='newjer'&&id!=='exodus'&&id!=='quail'?'<p class="ms-you">The thin blue post beside it is you, at your height.</p>':''}<div class="row">${mV(o.r)}</div></div>` }
 ACT.mobj=el=>{ $$('[data-act=mobj]').forEach(x=>x.classList.toggle('pri',x===el)); msDrop(el.dataset.k) };
 ACT.mloc=()=>{ if(!navigator.geolocation){toast('Location is not available here');return} toast('Finding you…');
   navigator.geolocation.getCurrentPosition(p=>{ MS.loc=[p.coords.longitude,p.coords.latitude]; Store.set('mloc',MS.loc); msSec() },()=>toast('Location was not allowed. Try searching for a place.'),{enableHighAccuracy:true,timeout:12000}) };

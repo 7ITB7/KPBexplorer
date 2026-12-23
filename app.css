@@ -534,3 +534,11 @@ body.has3d #sheet,body.has3d #toast{z-index:1001}
 @media (max-width:392px){#top{padding-left:11px;padding-right:7px;gap:0}#top button{width:30px}#top .gbtn{width:auto;padding:0 8px 0 4px;gap:4px;font-size:12px}#top .mark{gap:6px}#top .mark .mk2{padding-left:6px;letter-spacing:.1em}}
 #top .gbtn{width:auto}
 .h3c{display:flex;flex-direction:column;justify-content:flex-start}
+/* code cylinder */
+#x3card .cyd{margin:2px 0 4px;max-height:none;font-variant-numeric:tabular-nums}#x3card .cyd .g{color:#b9c1cf}
+.cyh{position:relative;height:48px;margin:2px 0 6px;border-radius:5px;background:rgba(255,255,255,.045);overflow:hidden}
+.cyh svg{position:absolute;inset:4px 0;width:100%;height:40px}
+.map-card .cyh input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;-webkit-appearance:none;appearance:none;background:none;touch-action:none;cursor:ew-resize}
+.cyh input::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:48px;border-radius:2px;background:#ff6a43;box-shadow:0 0 0 5px rgba(224,90,54,.22)}
+.cyh input::-moz-range-thumb{width:3px;height:48px;border:0;border-radius:2px;background:#ff6a43}
+#x3card .fle{min-height:4.3em}#x3.x3-flood .cyd{min-height:3em}.fle i{font-style:normal;color:#a59a82;font-size:12px}

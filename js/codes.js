@@ -13,7 +13,7 @@ const SCOPES={GEN:['Genesis',['GEN']],TORAH:['Torah (5 books)',IDS.slice(0,5)],T
 const TXT={};
 async function loadHeb(scope){
   if(TXT[scope]) return TXT[scope];
-  const books=SCOPES[scope][1], parts=await Promise.all(books.map(b=>J(`heb/${b}.json`))); if(parts.some(p=>!p)) return null;
+  const books=(SCOPES[scope]||[0,[scope]])[1], parts=await Promise.all(books.map(b=>J(`heb/${b}.json`))); if(parts.some(p=>!p)) return null;
   let N=0; parts.forEach(p=>N+=p.s.length);
   const a=new Uint8Array(N), off=[], ref=[], freq=new Float64Array(22); let pos=0;
   parts.forEach((p,bi)=>{const s=hebLetters(p.s); for(let i=0;i<s.length;i++){const x=HEB.indexOf(s[i]); a[pos+i]=x; freq[x]++} for(let i=0;i<p.o.length;i++){off.push(pos+p.o[i]); ref.push([books[bi],p.r[i]])} pos+=s.length});
@@ -34,7 +34,7 @@ async function elsRun(a,term,min,max,limit,onp){
 function elsExpected(T,term,min,max){let p=1; for(const x of term) p*=T.freq[x]; let e=0; for(let d=min;d<=max;d++){const m=T.N-(term.length-1)*d; if(m>0) e+=2*m*p} return e}
 
 function cEls(el){
-  el.innerHTML=`<div class="prose" style="font-size:15.5px"><p>A "Bible code" is a word spelled by taking every <i>n</i>th letter of the Hebrew text. The famous example: start at the first ת in Genesis, count every 50th letter, and you get תורה, <b>Torah</b>.</p></div>
+  el.innerHTML=`<div class="prose" style="font-size:15.5px"><p>A "Bible code" is a word spelled by taking every <i>n</i>th letter of the Hebrew text. The famous example: start at the first ת in Genesis, count every 50th letter, and you get תורה, <b>Torah</b>.</p></div>${go3('cyl3','Code cylinder','Twist the letters until the word lines up, beside a shuffled copy','data-code="1"')}
   <div class="lbl" style="margin:10px 0 6px">Word to look for (Hebrew letters)</div><div class="term heb" id="eterm">${esc(C.term)||'&nbsp;'}</div>${kbHeb('ekey')}
   <div class="chips" style="margin-bottom:14px">${ELSW.map(w=>`<button class="chip" data-act="eword" data-w="${w[0]}"><span class="heb">${w[0]}</span> ${w[1]}</button>`).join('')}</div>
   <div class="two"><div><label>Search in</label><select class="inp" data-chg="escope">${Object.keys(SCOPES).map(k=>`<option value="${k}" ${k===C.scope?'selected':''}>${SCOPES[k][0]}</option>`).join('')}</select></div>
@@ -84,7 +84,7 @@ ACT.ematrix=el=>{const x=C.res, T=TXT[x.scope], h=x.r.res[+el.dataset.i], term=h
     el2.innerHTML=`<p class="sub">The text is laid out in rows of ${w.toLocaleString()} letters, right to left, so every ${w.toLocaleString()}th letter lines up in a column. ${w>11?'Showing the columns around the word.':''}</p>${g}</div>
     <p class="def">Starts at <b>${esc(refStr(s.b,s.c,s.v))}</b>, letter ${s.n}. Ends at <b>${esc(refStr(e.b,e.c,e.v))}</b>. ${k<0?'Reads backward through the text.':''}</p>
     <div class="row"><button class="btn sm" data-act="goref" data-ref="${s.b}.${s.c}.${s.v}">Open ${esc(refStr(s.b,s.c,s.v))}</button>${(e.b!==s.b||e.c!==s.c||e.v!==s.v)?`<button class="btn sm" data-act="goref" data-ref="${e.b}.${e.c}.${e.v}">Open ${esc(refStr(e.b,e.c,e.v))}</button>`:''}</div>
-    <p class="note">Tap any letter to see which verse it belongs to. Verse numbers here are the Hebrew ones.</p>`}})};
+    ${w>4&&w<=200?`<div style="margin-top:12px">${go3('cyl3','See it on the cylinder','The same skip in 3D, beside shuffled letters',`data-p="${p}" data-k="${k}"`)}</div>`:''}<p class="note">Tap any letter to see which verse it belongs to. Verse numbers here are the Hebrew ones.</p>`}})};
 ACT.ecell=el=>{const T=TXT[C.res.scope], s=posRef(T,+el.dataset.p); toast(`${refStr(s.b,s.c,s.v)}, letter ${s.n}`)};
 
 /* ---------- gematria / isopsephy ---------- */

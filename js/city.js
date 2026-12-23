@@ -15,7 +15,7 @@ const ctSink=s=>ER-Math.sqrt(ER*ER-s*s/2);
 const V_GL='varying vec3 vN,vP,vL; void main(){vL=normalize(position); vN=normalize(mat3(modelMatrix)*normal); vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p;}';
 const F_GL=`uniform sampler2D uE,uB; uniform vec3 uSun; uniform float uS,uDk; varying vec3 vN,vP,vL;
 void main(){ vec3 l=normalize(vL); float la=asin(clamp(l.y,-1.,1.))*57.29578, lo=atan(-l.z,l.x)*57.29578; vec2 uv=vec2((lo+180.)/360.,(la+90.)/180.); vec3 c=textureGrad(uE,uv,vec2(dFdx(la)/180.*.5,dFdx(la)/180.),vec2(dFdy(la)/180.*.5,dFdy(la)/180.)).rgb;
- vec2 b=vec2((lo-10.)/53.,(la-21.)/25.); float in_=smoothstep(0.,.12,b.x)*smoothstep(1.,.88,b.x)*smoothstep(0.,.14,b.y)*smoothstep(1.,.86,b.y); if(in_>.001) c=mix(c,textureGrad(uB,b,vec2(dFdx(la)/25.*.5,dFdx(la)/25.),vec2(dFdy(la)/25.*.5,dFdy(la)/25.)).rgb*1.08,in_);
+ vec2 b=vec2((lo-10.)/53.,(la-21.)/25.); float in_=smoothstep(0.,.12,b.x)*(1.-smoothstep(.88,1.,b.x))*smoothstep(0.,.14,b.y)*(1.-smoothstep(.86,1.,b.y)); if(in_>.001) c=mix(c,textureGrad(uB,b,vec2(dFdx(la)/25.*.5,dFdx(la)/25.),vec2(dFdy(la)/25.*.5,dFdy(la)/25.)).rgb*1.08,in_);
  c=pow(c,vec3(1.9)); vec3 n=normalize(vN), v=normalize(cameraPosition-vP); float d=dot(n,uSun); float day=smoothstep(-.12,.5,d); vec3 col=c*(day*1.7+.045)*mix(1.,.10,uDk);
  float rim=pow(1.-max(dot(n,v),0.),3.); col+=vec3(.20,.42,.85)*rim*(.10+.75*day)*(1.-uDk);
  vec3 q=vP-vec3(0.,${ER},0.); float ds=max(max(abs(q.x),abs(q.z))-uS*.5,0.)*step(0.,vP.y); col+=c*vec3(1.6,1.12,.5)*exp(-ds*5.)*.75*step(0.,vP.y)+vec3(.9,.55,.16)*exp(-ds*9.)*.10*step(0.,vP.y);

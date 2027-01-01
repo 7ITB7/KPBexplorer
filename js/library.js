@@ -35,7 +35,7 @@ async function openText(id){const X=await loadX(), meta=X.find(x=>x.id===id); if
     if(!o.d){el.innerHTML='<p class="load">Opening…</p>'; J('x/'+id+'.json').then(d=>{o.d=d||{c:[]}; if(Sheet.top()===o) Sheet.redraw()}); return}
     const cs=o.d.c; if(!cs.length){el.innerHTML='<p class="load">Could not load this text.</p>';return}
     if(o.ci>=cs.length) o.ci=0; const ch=cs[o.ci];
-    el.innerHTML=`<div class="lbl" style="color:var(--red)">${esc(meta.d)}</div><p class="sub" style="margin:6px 0 4px">${esc(meta.b)}</p><p class="sub">Translation: ${esc(meta.cr)}</p>`+
+    el.innerHTML=`<div class="lbl" style="color:var(--red)">${esc(meta.d)}</div><p class="sub" style="margin:6px 0 4px">${esc(meta.b)}</p><p class="sub">Translation: ${esc(meta.cr)}</p>${/translator.s notes/i.test(ch.h||'')?'':'<button class="btn sm" data-act="lntext" style="margin:0 0 12px">Read this aloud</button>'}`+
     (cs.length>1?`<select class="inp" data-chg="xsel">${cs.map((c,i)=>`<option value="${i}" ${i===o.ci?'selected':''}>${esc(c.h||('Part '+(i+1)))}</option>`).join('')}</select>`:'')+
     `<div class="xt">${ch.h?`<h3>${esc(ch.h)}</h3>`:''}${ch.v.map((t,i)=>`<p class="vs" style="cursor:default">${ch.v.length>1?`<sup>${i+1}</sup>`:''}${esc(t)}</p>`).join('')}</div>`+
     (cs.length>1?`<div class="rd-nav"><button class="btn" data-act="xnav" data-d="-1" ${o.ci?'':'disabled'}>‹ Previous</button><button class="btn" data-act="xnav" data-d="1" ${o.ci<cs.length-1?'':'disabled'}>Next ›</button></div>`:'')}};

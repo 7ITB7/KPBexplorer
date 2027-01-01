@@ -619,3 +619,13 @@ main:has(#v-listen.on)~#toast{bottom:calc(146px + var(--safe))}
 #ln-night.awake #ln-nt b{opacity:.9}
 #ln-night.awake #ln-nc,#ln-night.awake #ln-nx{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){#ln-night *{transition:none}}
+/* glass verses */
+#x3lab .xg{font-size:11.5px;color:#efe3c8}#x3lab .xg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 4px 0 6px}
+#x3bar button.on2{border-color:#d3ad55;color:#ffd98a}
+#x3card .gvd{max-height:8.6em;overflow-y:auto}#x3card .gvd>div{margin:2px 0}#x3card .gvd i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}#x3card .gvd .w{color:#ece2cc}#x3card .gvd b.r{color:#ff8467}#x3card .gvd b.m{color:#7dbdff}#x3card .gvd .n{color:#a59a82;font-size:12px}#x3card .gvd .heb{font-size:17px}
+/* copper scroll */
+#x3card .cud{max-height:10.6em;overflow-y:auto}#x3card .cud>div{margin-top:3px}#x3card .cud i{font-style:normal;color:#a59a82;font-size:12px}#x3card .cud .w{color:#cfc4ab}.dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+#x3card .cuc{margin:4px 0 2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#x3card .cuc button{height:32px;min-height:32px;flex:none;font-size:12.5px}#x3card .cuc button.on{background:#e05a36;border-color:#e05a36;color:#fff}
+.x3-cu .cyh{height:34px}.x3-cu .cyh svg{height:28px;inset:3px 0;pointer-events:none}.x3-cu .cyh input::-webkit-slider-thumb{height:34px}
+.cuh{color:var(--gold);font-size:13px}.cub{display:grid;grid-template-columns:42% 1fr auto;gap:8px;align-items:center;font:13px var(--sans);margin:7px 0}.cub i{height:12px;border-radius:2px;background:var(--gold);display:block}.cub b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:380px){#x3card .ctl button.wide{padding:0 11px}#x3card .ctl{gap:5px}}

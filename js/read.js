@@ -65,6 +65,7 @@ function openVerse(b,c,v,tab){Sheet.open({title:refStr(b,c,v),tab:tab||'compare'
 ACT.vtab=el=>{Sheet.top().tab=el.dataset.k; Sheet.redraw()};
 
 function vCompare(el,b,c,v){
+  if(BI[b]<66) el.innerHTML+=go3('glass3','See this verse as glass','The old texts stacked in 3D, with the differences lit',`data-ref="${b}.${c}.${v}"`);
   for(const t of TRO){ if(!hasBook(t,b)) continue;
     const row=document.createElement('div'); row.className='cmp'; row.innerHTML=`<b>${t}</b><span class="${lcls(t)}">…</span>`; el.appendChild(row);
     verseText(t,b,c,v).then(x=>{row.lastChild.textContent=x||'not in this text'; if(!x) row.classList.add('none')}) }

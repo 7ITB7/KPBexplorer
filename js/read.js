@@ -99,7 +99,7 @@ async function vLinks(el,b,c,v){
 function vNote(el,b,c,v){
   const k=mkey(b,c,v), m=R.marks[k]||{}; const cols=['transparent','#d3ad55','#e05a36','#86a9de','#74b59b'];
   el.innerHTML=`<div class="lbl" style="margin-bottom:8px">Highlight</div><div class="row" style="margin-bottom:16px">`+cols.map((cl,i)=>`<button class="sw ${(m.h||0)===i?'on':''}" style="background:${cl}" data-act="hl" data-h="${i}" aria-label="Highlight ${i}">${i?'':'×'}</button>`).join('')+
-  `</div><div class="row" style="margin-bottom:16px"><button class="btn ${m.bm?'pri':''}" data-act="bm">❧ ${m.bm?'Bookmarked':'Bookmark'}</button><button class="btn" data-act="copyv">Copy verse</button></div>
+  `</div><div class="row" style="margin-bottom:16px"><button class="btn ${m.bm?'pri':''}" data-act="bm">❧ ${m.bm?'Bookmarked':'Bookmark'}</button><button class="btn" data-act="copyv">Copy verse</button><button class="btn" data-act="lnverse">Read aloud from here</button></div>
   <div class="lbl" style="margin-bottom:8px">Your note</div><textarea class="inp" data-inp="noteinp" placeholder="Write what you notice. Saved on this device only.">${esc(m.n||'')}</textarea>`;
 }
 function mark(fn){const o=Sheet.top(), k=mkey(o.b,o.c,o.v), m=R.marks[k]||{}; fn(m); m.t=Date.now(); if(!m.h&&!m.bm&&!m.n) delete R.marks[k]; else R.marks[k]=m; saveMarks();

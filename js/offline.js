@@ -40,7 +40,7 @@ ACT.offline=()=>{const o={title:'Use without internet',offline:true,full:true,re
   const packs=[R.s.tr,...['KJV','BSB','WEB'].filter(t=>t!==R.s.tr),'lex','il'];
   el.innerHTML=`<p class="sub" style="margin-top:0">The app itself is kept on this device once you have opened it. Every chapter, dictionary entry and picture you open is kept too. To read anywhere, save whole packs here before you go.</p><div id="off-list">`+
     packs.map(id=>`<div class="offrow"><div><b>${esc(packName(id))}</b><small id="offs-${id}">about ${packMB(id)} MB · checking…</small><div class="offbar" id="off-${id}"></div></div><span id="offb-${id}"></span></div>`).join('')+
-    `</div><p class="note" style="margin-top:16px">Map imagery is kept for the areas you have looked at, up to about 900 tiles and pictures. The 3D Tree, Sky and Measure tabs work fully offline once opened.</p>`;
+    `</div><p class="note" style="margin-top:16px">Map imagery is kept for the areas you have looked at, up to about 900 tiles and pictures. The 3D Tree, Sky and Measure tabs work fully offline once opened. The reading voices are kept once you have got them in <b>Listen</b>; the book being read has to be saved here or opened before.</p>`;
   packs.forEach(async id=>{const s=await packState(id), sm=$('#offs-'+id), bt=$('#offb-'+id); if(!sm) return;
     const full=s>=0.999; sm.textContent=`about ${packMB(id)} MB · `+(OFF.busy===id?'saving…':full?'saved':s>0?Math.round(s*100)+'% kept from reading':'not saved');
     const b=$('#off-'+id); if(b) b.innerHTML=`<i style="width:${Math.round(s*100)}%"></i>`;

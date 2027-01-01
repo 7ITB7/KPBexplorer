@@ -22,6 +22,10 @@ const GLINK={
   'read.search':()=>{go('read'); ACT.search()},
   'read.notebook':()=>{go('read'); ACT.notebook()},
   'read.places':()=>ACT.mapchap(),
+  'listen.tonight':()=>{LN.tab='tonight'; go('listen')},
+  'listen.voices':()=>{LN.tab='voices'; go('listen')},
+  'listen.shape':()=>{LN.tab='shape'; go('listen')},
+  'listen.what':()=>{LN.tab='tonight'; go('listen'); ACT.lnbook()},
   'map.book':gMap(()=>ACT.mbook()),
   'map.jour':gMap(()=>ACT.mjour()),
   'map.time':gMap(()=>ACT.mtime()),
@@ -64,6 +68,12 @@ function gData(){
     gT('Places in this chapter',`The button under each chapter opens the Map with every place that chapter names, in order.`,'read.places','map locations'),
     gT('Previous and Next',`The buttons under the text move one chapter back or forward.`)
   ]},
+  {id:'listen',g:'☾',n:'Listen',s:'The Bible and the other books here read aloud, for falling asleep to.',items:[
+    gT('Choose what is read',`Any book of the English Bibles, the lost books, or the guides to the scrolls and Nag Hammadi. It reads on into the next chapter and the next book. You can also start from the moon at the top of <b>Read</b>, from a verse’s <b>Note</b> tab, or from a lost book you have open.`,'listen.what','read aloud audio out loud sleep night listen speak'),
+    gT('Stop after',`Set a time, one chapter, or all night. With a time set, the voice sinks away slowly at the end and your place is kept. The next night <b>Carry on</b> picks up there, <b>10 minutes earlier</b> goes back to what you may have slept through, and <b>Where I began</b> starts the night’s reading again.`,'listen.tonight','sleep timer fade resume carry on'),
+    gT('With the screen off',`Lock the phone and the reading goes on, with play and pause on the lock screen. <b>Dim the screen</b> makes it nearly black first. If Android ever stops it, set Chrome’s battery use to Unrestricted in the phone’s settings.`,'listen.tonight','lock screen dark dim battery background'),
+    gT('Voices',`<b>Light voices</b> are four voices in a small download. <b>Full voices</b> are 27 in a larger one. Both stay on this phone and work with no signal. Tap one to hear it.`,'listen.voices','man woman male female british american voice'),
+    gT('Shape the voice',`Sliders for pace, pitch, size, expression, warmth, softness, room, pauses and volume, and a blend of two voices. Each change plays a few lines. <b>Save this voice</b> keeps the mix under a name you choose.`,'listen.shape','speed slow pitch deep warm soft blend save favourite favorite')]},
   {id:'map',g:'◍',n:'Map',s:`Satellite imagery and 3D terrain of the Bible lands, with ${np} places the Bible names. The buttons along the top of the map are its tools; swipe them sideways to see them all.`,items:[
     gT('By book',`Pick a book and its places light up in story order, chapter by chapter, joined by a gold line. ▶ plays it, the slider jumps to a chapter, and ¶ opens that chapter to read.`,'map.book','places chapter story order'),
     gT('Journeys',`${JOURNEYS.length} journeys, from Abraham to Paul’s voyage to Rome. Step from stop to stop with the verse for each. Every leg shows the distance and how many days it took on foot or with flocks. The Exodus lets you switch between route theories. ✈ flies the next leg in 3D and 🔈 reads each stop aloud.`,'map.jour','travel route paul abraham exodus narration voice fly'),
@@ -165,7 +175,7 @@ function openGuide(at){
     el.innerHTML=`<p class="g-lead">Every tab and tool in KP’s Biblical History Explorer, in plain words. Tap a section to open it. <b style="color:var(--gold);font-weight:500">Open ›</b> takes you straight to that tool.</p>
     <input class="inp g-find" type="search" placeholder="Find a tool: eclipse, Goliath, gematria…" data-inp="gfind" autocomplete="off" enterkeyhint="search" aria-label="Find a tool">
     <div class="g-start"><span class="lbl">Start here</span><ol>
-      <li><b>Eight tabs, one Bible.</b> The bar along the bottom switches between Read, Map, Tree, Words, Codes, Sky, Measure and Library.</li>
+      <li><b>Nine tabs, one Bible.</b> The bar along the bottom switches between Read, Listen, Map, Tree, Words, Codes, Sky, Measure and Library.</li>
       <li><b>Each tab has its own tools.</b> They are the row of rounded buttons under the tab’s title (on the Map, along the top). Swipe the row sideways if some are cut off.</li>
       <li><b>Tap things.</b> Verses, words, dots on the map, cards in the tree and stars in the sky all open more. Panels slide up from the bottom: × closes, ‹ goes back.</li>
       <li><b>Finds are tested.</b> The Codes tools compare each result with what chance alone would give, so you can tell a real pattern from a coincidence.</li>

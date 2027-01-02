@@ -1,0 +1,160 @@
+# The story in date order. year|flag|title|who|places|ref|text|extras
+# flag: c = about, t = traditional date, x = no date. places: A>B>C is a journey. extras: act=walk|tribe|camel|army|ship|exile|one|ark|chariot, fx=, go=, d=zoom
+@Before dates|The first pages
+0|x|The garden|Adam and Eve|EDEN|GEN.2.8|God plants a garden in Eden. Two of its four rivers, the Tigris and the Euphrates, are still on the map. Where the garden lay is unknown; the head of the Gulf is one guess.|fx=glow d=26
+0|x|The ark comes to rest|Noah|ARARAT|GEN.8.4|The water goes down and the ark settles on the mountains of Ararat. The text names the range, not the peak.|fx=ark go=flood d=22
+0|x|The tower of Babel|The builders|Babylon|GEN.11.4|People settle on the plain of Shinar, bake bricks and start a tower to the sky. Their speech is mixed up and they scatter.|d=7
+@The fathers|Abraham to Joseph
+-2166|t|Abram is born in Ur|Abram|Ur|GEN.11.27|A great brick city near the mouth of the Euphrates, known for its temple tower. A northern Ur near Haran has also been proposed.|d=5
+-2100|c|Terah's family leaves Ur|Terah and Abram|Ur>Babylon>MARI>Haran|GEN.11.31|They set out for Canaan, follow the river north, and stop at Haran.|act=tribe
+-2091|t|"Go to the land I will show you"|Abram and Sarai|Haran>ALEPPO>Damascus>Shechem|GEN.12.4|Abram is 75. At Shechem he is told that this is the land, and he builds his first altar.|act=tribe
+-2089|c|Famine drives him to Egypt|Abram and Sarai|Shechem>Bethel>Beersheba>WAYSHUR>MEMPHIS|GEN.12.10|He tells Pharaoh's men that Sarai is his sister. Plagues follow, and he is sent away rich.|act=tribe
+-2085|c|Lot chooses the plain|Lot|Bethel>JERICHO>QUMRAN>ENGEDI>SODOM|GEN.13.11|The herds are too many for one pasture. Lot takes the green Jordan plain. Abram keeps the hills.|act=tribe d=16
+-2082|c|Abram's night raid|Abram's 318 men|Hebron>Shechem>Dan>HOBAH|GEN.14.15|Four eastern kings carry off Lot. Abram chases them past Dan, almost to Damascus, and brings everyone back.|act=army
+-2081|c|Melchizedek's bread and wine|Melchizedek|Jerusalem|GEN.14.18|The king of Salem, priest of God Most High, blesses Abram. Salem is usually taken to be Jerusalem.|d=6
+-2067|t|Three visitors at Mamre|Abraham and Sarah|Hebron|GEN.18.1|Three strangers rest under the oaks. One says that Sarah, at 89, will have a son within the year.|fx=tent d=6
+-2067|t|Fire on Sodom|Lot|SODOM>ZOAR|GEN.19.24|Burning sulfur falls on the cities of the plain. Lot's family runs for Zoar. Where the cities stood is still argued.|act=one fx=fire d=12
+-2066|t|Isaac is born|Sarah and Isaac|Beersheba|GEN.21.2|Abraham is a hundred years old. They name the boy "he laughs."|fx=tent d=7
+-2050|c|The mountain in Moriah|Abraham and Isaac|Beersheba>Hebron>Jerusalem|GEN.22.2|A three-day walk with wood, fire and a knife. At the last moment a ram is caught in a thicket.|act=one fx=glow
+-2029|t|The first piece of the land|Abraham|Hebron|GEN.23.19|Sarah dies at 127. Abraham buys the cave of Machpelah for four hundred shekels of silver and buries her.|d=6
+-2026|t|A wife for Isaac|Abraham's servant|Hebron>Damascus>ALEPPO>Haran|GEN.24.10|Ten camels go north. At the well Rebekah draws water for every one of them.|act=camel
+-1929|t|Jacob's ladder|Jacob|Beersheba>Hebron>Bethel|GEN.28.12|Running from Esau, he sleeps on a stone and sees a stairway reaching up to heaven.|act=one fx=glow
+-1929|t|Twenty years with Laban|Jacob|Bethel>Damascus>ALEPPO>Haran|GEN.29.20|Seven years for Rachel, and he is given Leah. Seven more, then six for the flocks.|act=one
+-1909|t|Wrestling until daybreak|Jacob|Haran>ALEPPO>Damascus>Mahanaim>Penuel|GEN.32.28|On the way home a stranger wrestles him all night at the Jabbok and gives him a new name: Israel.|act=tribe
+-1908|c|Rachel dies on the road|Jacob's family|Penuel>Shechem>Bethel>Bethlehem|GEN.35.19|She dies giving birth to Benjamin, the last of the twelve sons.|act=tribe
+-1898|t|Joseph is sold|Joseph|Hebron>Shechem>Dothan|GEN.37.24|He is seventeen. His brothers throw him into a dry pit, then see a caravan coming.|act=one
+-1898|t|The road to Egypt|Joseph and the traders|Dothan>JOPPA>GAZA>RHINO>WAYSHUR>MEMPHIS|GEN.37.28|Twenty pieces of silver. The camels carry gum, balm and myrrh down the coast road.|act=camel
+-1885|t|From prison to the palace|Joseph|MEMPHIS|GEN.41.41|He reads Pharaoh's dreams: seven fat years, then seven lean. At thirty he is put over all Egypt.|d=8
+-1876|t|Seventy people go down to Egypt|Jacob and his sons|Hebron>Beersheba>WAYSHUR>GOSHEN|GEN.46.6|Jacob, at 130, sees Joseph alive. The family settles in the green land of Goshen.|act=tribe
+@Out of Egypt|Moses
+-1526|t|The baby in the basket|Moses|GOSHEN|EXO.2.3|Hebrew boys are to be drowned. A mother hides hers among the reeds, and Pharaoh's daughter finds him.|d=8
+-1486|t|Moses runs to Midian|Moses|GOSHEN>SUEZ>MIDWAY>MIDIAN|EXO.2.15|He has killed an Egyptian. He sits down by a well in Midian and stays forty years.|act=one
+-1446|t|The bush that burned|Moses|MIDIAN>SINAI|EXO.3.2|"I have seen the misery of my people." Many scholars put these events nearer 1260 BC.|act=one fx=fire
+-1446|t|The night of the Passover|Israel in Egypt|RAMESES|EXO.12.29|After ten plagues, blood marks the doorposts. Pharaoh calls for Moses in the dark and says: go.|fx=night d=8
+-1446|t|Out of Egypt|Moses and Israel|RAMESES>Succoth>ETHAM>SEACROSS|EXO.13.21|A pillar of cloud leads by day and a pillar of fire by night. Pharaoh's chariots follow.|act=tribe fx=pillar
+-1446|t|The sea opens|Moses and Israel|SEAWEST>SEACROSS>SEAEAST|EXO.14.21|An east wind drives the water back all night. The place is debated: the lakes, the Gulf of Suez or the Gulf of Aqaba.|act=tribe fx=sea d=9
+-1446|t|Bitter water, then palms|Israel|SEAEAST>MARAH>ELIM|EXO.15.27|Three days without water, then a bitter spring, then an oasis with twelve springs and seventy palms.|act=tribe fx=pillar
+-1446|t|Water from the rock|Israel|ELIM>REPHIDIM|EXO.17.6|Moses strikes the rock. Then Amalek attacks, and Israel wins while his arms are held up.|act=tribe fx=pillar
+-1446|t|Thunder on Mount Sinai|Moses|REPHIDIM>SINAI|EXO.19.18|The mountain smokes, and the Ten Commandments are given. This is the traditional peak; others have been proposed.|act=tribe fx=fire
+-1445|t|The tent of meeting|Israel at Sinai|SINAI|EXO.40.34|Gold, acacia and blue cloth. The cloud covers the finished tabernacle.|fx=tabernacle go=tab d=6
+-1445|t|Twelve spies|The spies|KADESH>Hebron>Shechem>Hazor>Hebron>KADESH|NUM.13.23|Forty days through the land. They carry back one cluster of grapes on a pole, and ten of the twelve are afraid.|act=one
+-1444|c|Forty years in the wilderness|Israel|KADESH>EZION>MIDWAY>KADESH|NUM.14.33|A year for every day of the spying. A generation dies on the road.|act=tribe fx=pillar
+-1407|t|Around Edom|Moses and Israel|KADESH>HOR>EZION>EDOMEAST>Dibon>Heshbon|NUM.21.4|Aaron dies on Mount Hor. Edom refuses the road, so they go the long way round and defeat Sihon.|act=tribe fx=pillar
+-1406|t|Balaam and the donkey|Balaam|PETHOR>Damascus>Heshbon|NUM.22.28|Hired to curse Israel, he is stopped by an angel that only his donkey can see.|act=one
+-1406|t|Moses sees the land|Moses|Heshbon>NEBO|DEU.34.4|From the top he sees it all, as far as the sea. He dies there at 120, and no one knows his grave.|act=one fx=glow d=9
+@Into the land|Joshua and the judges
+-1406|t|The Jordan stops|Joshua and Israel|SHITTIM>JORDANX>GILGAL|JOS.3.16|The priests step into the river with the ark, and the water piles up far upstream.|act=ark d=7
+-1406|t|The walls of Jericho|Joshua|GILGAL>JERICHO|JOS.6.20|Six days around the city in silence. On the seventh, seven times, then a shout.|act=ark fx=dust d=5
+-1405|c|The sun stands still|Joshua|GILGAL>Gibeon>BETHHORON>AZEKAH|JOS.10.13|An all-night climb to save Gibeon. The kings break and run down the pass under hailstones.|act=army
+-1400|c|Hazor burns|Joshua|JERICHO>Shechem>Hazor|JOS.11.11|The largest city of Canaan falls. Its mound shows a great fire, though its date is argued.|act=army fx=fire
+-1399|c|The tent at Shiloh|Israel|Shiloh|JOS.18.1|The tabernacle is set up in the hills, and the land is shared out among the tribes by lot.|fx=tabernacle d=6
+-1210|c|Deborah and Sisera|Deborah and Barak|BETHEL>KEDESH>TABOR>KISHON|JDG.4.14|Nine hundred iron chariots stick in the mud of the Kishon.|act=army
+-1180|c|Gideon's three hundred|Gideon|HAROD>Succoth-J>KARKOR|JDG.7.20|Torches hidden in jars. At the crash and the shout the camp of Midian runs.|act=army fx=night
+-1120|c|Ruth comes to Bethlehem|Ruth and Naomi|KIRMOAB>Dibon>JORDANX>Bethlehem|RUT.1.16|"Your people will be my people." She gathers barley in the field of Boaz, and becomes David's great-grandmother.|act=one
+-1075|c|Samson in Gaza|Samson|ZORAH>TIMNAH>GAZA|JDG.16.29|Blinded and mocked, he pushes the pillars apart and brings down the temple on everyone.|act=one
+-1070|c|The ark is captured|The Philistines|Shiloh>APHEK>ASHDOD|1SA.5.2|Israel carries the ark into battle and loses it. In Ashdod the idol Dagon falls on its face.|act=ark
+-1069|c|Two cows bring it home|The ark|EKRON>BETHSHEMESH>KIRJATH|1SA.6.12|After seven months of plagues the Philistines send it back on a new cart, with no driver.|act=ark
+@One kingdom|Saul, David, Solomon
+-1050|t|Israel gets a king|Saul|GIBEAH>JABESH>GILGAL|1SA.11.15|Saul cuts up his oxen to call the tribes, saves Jabesh, and is crowned at Gilgal.|act=army
+-1025|c|The youngest son|David and Samuel|Bethlehem|1SA.16.13|Samuel looks at seven brothers and passes over each. The eighth is out with the sheep.|fx=glow d=6
+-1024|c|David and Goliath|David|Bethlehem>ELAH|1SA.17.49|One stone from a sling, in the valley of Elah. The Hebrew makes the giant over nine feet tall, the oldest Greek nearer seven.|act=one
+-1015|c|David on the run|David|GIBEAH>Ramah>NOB>GATH>ADULLAM|1SA.22.1|Saul throws a spear at him. Four hundred people in trouble gather to him in a cave.|act=one
+-1012|c|The cave at En-gedi|David's men|ADULLAM>Hebron>ENGEDI|1SA.24.4|Saul walks into the very cave where David hides. David cuts off a corner of his robe and lets him go.|act=army
+-1010|t|Saul falls on Gilboa|Saul|GIBEAH>ENDOR>GILBOA|1SA.31.4|The night before, he visits a medium at Endor. The Philistines hang his body on the wall of Beth-shean.|act=army
+-1010|t|King at Hebron|David|ZIKLAG>Hebron|2SA.2.4|Judah makes him king. He rules from Hebron for seven and a half years.|act=army
+-1003|t|David takes Jerusalem|David|Hebron>Bethlehem>Jerusalem|2SA.5.7|His men get in by the water shaft. The hill fort becomes the City of David.|act=army d=8
+-1000|c|Dancing before the ark|David|KIRJATH>Jerusalem|2SA.6.14|The ark comes up to Jerusalem with harps and shouting, and the king dances in the street.|act=ark d=6
+-976|c|Absalom's revolt|David|Jerusalem>JERICHO>Mahanaim|2SA.15.30|The old king walks up the Mount of Olives barefoot, weeping. His son dies in the forest of Ephraim.|act=walk
+-966|t|Cedars by sea|Hiram's ships|TYRE>JOPPA|1KI.5.9|Cedar logs are floated down the coast in rafts, then hauled up to Jerusalem for the temple.|act=ship
+-959|t|The temple is finished|Solomon|Jerusalem|1KI.8.10|Seven years of work. A cloud fills the house, and the priests can't stand to serve.|fx=glow go=tem d=4.5
+-950|c|The queen of Sheba|The queen of Sheba|TABUK>EZION>KADESH>Hebron>Jerusalem|1KI.10.2|Camels with spices, gold and hard questions. Sheba was probably in the far south of Arabia.|act=camel
+@Two kingdoms|Israel and Judah
+-930|t|The kingdom splits|Rehoboam and Jeroboam|Jerusalem>Shechem|1KI.12.16|"My father beat you with whips; I will use scorpions." Ten tribes walk out.|act=walk
+-925|c|Pharaoh Shishak comes|Shishak|TANIS>PELUS>RHINO>GAZA>Jerusalem|1KI.14.25|Egypt strips the gold from the temple. His own list of towns is carved on a wall at Karnak.|act=army
+-880|c|Omri builds Samaria|Omri|Samaria|1KI.16.24|He buys a hill for two talents of silver and makes it the capital of the north.|d=6
+-863|c|Ravens, then a widow|Elijah|CHERITH>Zarephath|1KI.17.9|No rain for years. Ravens feed him at the brook, and then a jar of flour that never runs out.|act=one
+-860|c|Fire on Carmel|Elijah|CARMEL|1KI.18.38|450 prophets of Baal shout all day. Elijah soaks his altar with water, prays once, and fire falls.|fx=fire d=8
+-860|c|Forty days to Horeb|Elijah|Jezreel>Beersheba>KADESH>SINAI|1KI.19.12|He runs from Jezebel and wants to die. At the mountain: wind, earthquake, fire, then a quiet voice.|act=one
+-853|t|Ahab's last battle|Ahab|Samaria>RAMOTH|1KI.22.34|He goes in disguise. An arrow shot at random finds the gap in his armor.|act=chariot
+-852|c|The chariot of fire|Elijah and Elisha|GILGAL>Bethel>JERICHO>JORDANX|2KI.2.11|They cross the Jordan on dry ground. A whirlwind takes Elijah, and Elisha picks up his cloak.|act=one fx=fire
+-850|c|Seven times in the Jordan|Naaman|Damascus>Samaria>JORDANX|2KI.5.14|Syria's general has a skin disease. Elisha won't even come out to meet him; he only says, go and wash.|act=chariot
+-841|t|Jehu drives like a madman|Jehu|RAMOTH>Jezreel>Samaria|2KI.9.20|He kills two kings, and Jezebel is thrown from her window. An Assyrian carving shows him, or his envoy, bowing.|act=chariot
+-766|c|Jonah runs the other way|Jonah|JOPPA>SEAOUT>SEAOUT2|JON.1.3|Told to go east to Nineveh, he takes a ship west for Tarshish.|act=ship fx=storm
+-765|c|Nineveh listens|Jonah|TYRE>ALEPPO>Haran>Nineveh|JON.3.4|"Forty days and Nineveh will be overthrown." The whole city puts on sackcloth, and he is angry about it.|act=one
+-760|c|Amos goes north|Amos|TEKOA>Bethel|AMO.5.24|A herdsman from Judah stands at the king's own shrine: "Let justice roll down like water."|act=one
+-740|t|Isaiah's vision|Isaiah|Jerusalem|ISA.6.1|In the year King Uzziah died he sees the Lord on a high throne, and answers: "Here am I. Send me."|fx=glow d=5
+-732|t|Assyria takes the north|Tiglath-pileser III|Nineveh>Haran>ALEPPO>Damascus>Hazor|2KI.15.29|Damascus falls, then Galilee. The first tribes are marched away.|act=army
+-722|t|Samaria falls|The ten tribes|Samaria>Damascus>ALEPPO>Haran>GOZAN>Nineveh|2KI.17.6|After three years of siege the north is emptied. Assyria's record counts 27,290 people.|act=exile fx=fire
+-701|t|Sennacherib at the gates|Sennacherib|Nineveh>Haran>ALEPPO>SIDON>JOPPA>LACHISH|2KI.18.13|He takes 46 walled towns and carves the siege of Lachish on his palace wall.|act=army fx=fire
+-701|t|One night outside Jerusalem|Hezekiah|LACHISH>Jerusalem|2KI.19.35|"Like a bird in a cage," the Assyrian record says of Hezekiah. It never says that the city fell.|act=army fx=night
+-622|t|The lost book|Josiah|Jerusalem|2KI.22.8|Workers repairing the temple find a scroll of the Law. The king hears it read and tears his clothes.|fx=glow d=5
+-612|t|Nineveh is destroyed|Babylon and the Medes|Babylon>ASSHUR>Nineveh|NAM.3.7|The city that swallowed Israel is burned in one summer and never rises again.|act=army fx=fire
+-609|t|Josiah dies at Megiddo|Pharaoh Neco|GAZA>JOPPA>Megiddo|2KI.23.29|Egypt's army is passing through. Josiah tries to stop it and is killed.|act=army
+-605|t|Daniel is taken|Daniel and his friends|Jerusalem>Damascus>RIBLAH>ALEPPO>MARI>Babylon|DAN.1.6|Nebuchadnezzar beats Egypt at Carchemish and takes the brightest young men of Judah.|act=exile
+@Exile|By the rivers of Babylon
+-593|t|Wheels within wheels|Ezekiel|NIPPUR|EZK.1.1|Among the exiles by the Chebar canal he sees a storm, four living creatures, and wheels full of eyes.|fx=glow d=9
+-586|t|The temple burns|Nebuchadnezzar's army|RIBLAH>Damascus>Jerusalem|2KI.25.9|Eighteen months of siege and hunger. The walls come down, and Solomon's temple is burned.|act=army fx=fire
+-586|t|The long walk|The exiles|Jerusalem>Damascus>RIBLAH>ALEPPO>MARI>Babylon|2KI.25.11|Close to nine hundred miles along the rivers. "How shall we sing the Lord's song in a strange land?"|act=exile
+-585|c|Jeremiah is carried to Egypt|Jeremiah|MIZPAH>Bethlehem>GAZA>RHINO>PELUS>TAHPANHES|JER.43.7|He begs them to stay. They take him along against his will.|act=walk
+-580|c|The fiery furnace|Three friends|Babylon|DAN.3.25|They won't bow to the gold statue. The king looks into the fire and counts four men walking.|fx=fire d=6
+-539|t|The writing on the wall|Cyrus of Persia|Susa>OPIS>Babylon|DAN.5.30|A hand writes at Belshazzar's feast. That night the Persians take Babylon.|act=army
+@The return|Ezra, Esther, Nehemiah
+-538|t|Cyrus sends them home|Zerubbabel|Babylon>MARI>ALEPPO>RIBLAH>Damascus>Jerusalem|EZR.1.3|42,360 people go back, with the temple cups that Nebuchadnezzar took.|act=tribe
+-516|t|The second temple|Haggai and Zechariah|Jerusalem|EZR.6.15|Smaller than the first. At the founding, the old people who remembered the first one wept out loud.|d=5 fx=glow
+-473|t|Esther saves her people|Esther|Susa|EST.8.17|She goes to the king without being called, which could mean death. The day set for the killing becomes Purim.|d=6
+-458|t|Ezra brings the Law|Ezra|Babylon>MARI>ALEPPO>RIBLAH>Damascus>Jerusalem|EZR.7.9|Four months on the road, with no guard, because he is ashamed to ask the king for one.|act=walk
+-445|t|The wall in 52 days|Nehemiah|Susa>Babylon>MARI>ALEPPO>Damascus>Jerusalem|NEH.6.15|The king's cupbearer rides home. They build with one hand and hold a weapon in the other.|act=chariot
+-430|c|The last prophet|Malachi|Jerusalem|MAL.4.5|"I will send you Elijah the prophet." In the Christian order the Old Testament ends here.|d=6
+@Between the Testaments|Greece and Rome
+-332|t|Alexander comes through|Alexander the Great|ISSUS>ARVAD>SIDON>TYRE>PTOL>JOPPA>GAZA>RHINO>PELUS>MEMPHIS|DAN.8.21|Seven months to take Tyre, two for Gaza. From now on the world speaks Greek.|act=army
+-250|c|The Bible in Greek|The translators|ALEXANDRIA||Jewish scholars in Alexandria begin turning the Law into Greek. The New Testament writers will often quote it.|d=8
+-167|t|The Maccabees rise|Judas Maccabeus|MODEIN>BETHHORON>EMMAUS|1MA.2.1|Antiochus bans the Law and puts a pagan altar in the temple. A priest in a village says no.|act=army
+-164|t|The temple is cleansed|Judas Maccabeus|EMMAUS>Jerusalem|1MA.4.52|They tear down the altar, build a new one and light the lamps. It is still kept as Hanukkah.|act=army fx=glow
+-100|c|Scrolls by the Dead Sea|The people of Qumran|QUMRAN||A strict community copies scrolls above the shore. Shepherds find them in caves in 1947.|d=6 go=copper
+-63|t|Rome arrives|Pompey|ANTIOCHS>Damascus>JERICHO>Jerusalem||Pompey walks into the Holy of Holies and finds no statue there.|act=army
+-20|c|Herod's temple|Herod the Great|Jerusalem|JHN.2.20|He doubles the hill with huge walls and covers the temple in white stone and gold.|d=5
+@Jesus|The Gospels
+-5|c|No room in Bethlehem|Mary and Joseph|Nazareth>Scythopolis>JERICHO>Bethlehem|LUK.2.4|About ninety miles for a census. The child is laid in a feeding trough.|act=one fx=star
+-5|c|Men from the east|The wise men|Babylon>MARI>Damascus>Jerusalem>Bethlehem|MAT.2.1|They follow a star and ask Herod for the newborn king. The text says only "from the east."|act=camel fx=star
+-4|c|Flight to Egypt|Joseph, Mary and Jesus|Bethlehem>Hebron>GAZA>RHINO>WAYSHUR>MEMPHIS|MAT.2.14|They leave by night, ahead of Herod's soldiers.|act=one fx=night
+-3|c|Home to Nazareth|Joseph, Mary and Jesus|MEMPHIS>WAYSHUR>RHINO>GAZA>JOPPA>Nazareth|MAT.2.23|Herod is dead. They settle in a village so small that no one outside the New Testament mentions it for centuries.|act=one
+8|c|The boy in the temple|Jesus, aged twelve|Nazareth>Scythopolis>JERICHO>Jerusalem|LUK.2.46|His parents search for three days. He is with the teachers, asking questions.|act=walk
+27|c|Baptized in the Jordan|Jesus and John|Nazareth>Scythopolis>BETHANYJ|MAT.3.16|John stands in the river in camel hair. The sky opens, and a voice says: "This is my beloved Son."|act=one fx=glow
+27|c|Forty days alone|Jesus|BETHANYJ>JERICHO>TEMPT|MAT.4.1|In the wilderness above Jericho he is hungry, and he is tempted three times.|act=one d=8
+27|c|Water into wine|Jesus and his mother|Nazareth>Cana|JHN.2.11|Six stone jars at a village wedding. It is the first of his signs.|act=walk d=9
+27|c|The woman at the well|Jesus|Jerusalem>SYCHAR|JHN.4.14|He asks a Samaritan for a drink, which surprises everyone, and stays two days.|act=walk
+28|c|"Follow me"|Jesus and the fishermen|Nazareth>CAPERNAUM|MRK.1.17|Four men leave their nets at the lake. Capernaum becomes his town.|act=walk d=10
+28|c|The sermon on the mount|Jesus|MOUNTB|MAT.5.3|"Blessed are the poor in spirit." By tradition, a hill above the north shore.|fx=glow d=6
+28|c|A widow's son|Jesus|CAPERNAUM>NAIN|LUK.7.14|He stops a funeral at the village gate and tells the dead man to get up.|act=walk d=10
+28|c|The storm goes quiet|Jesus and the disciples|CAPERNAUM>GALSEA>GERGESA|MRK.4.39|He is asleep in the stern. "Peace, be still."|act=ship fx=storm d=6
+29|c|Five loaves, two fish|Jesus|CAPERNAUM>BETHSAIDA|JHN.6.9|Five thousand men eat, and twelve baskets are left over.|act=walk d=6
+29|c|North to Tyre and Sidon|Jesus|CAPERNAUM>TYRE>SIDON|MRK.7.26|The only time the Gospels take him beyond the land as a grown man. A Gentile mother wins an argument.|act=walk
+29|c|"Who do you say I am?"|Jesus and Peter|BETHSAIDA>CAESPHIL>HERMON|MAT.16.16|At the springs of the Jordan, Peter answers. Six days later three of them see him shine on a mountain.|act=walk fx=glow
+30|c|Lazarus, come out|Jesus|BETHANYJ>JERICHO>BETHANY|JHN.11.43|Four days in the tomb. From that day the council plans to kill Jesus.|act=walk d=8
+30|c|Into Jerusalem|Jesus|BETHANY>OLIVES>Jerusalem|LUK.19.38|On a borrowed colt, over coats and branches. He sees the city and weeps.|act=walk d=5
+30|c|The garden at night|Jesus|Jerusalem>GETHSEMANE|MAT.26.39|After the supper he prays while his friends sleep. Then the torches come.|act=one fx=night d=4
+30|c|The cross|Jesus|GETHSEMANE>GOLGOTHA|MAT.27.33|Darkness from noon to three. The date is AD 30 or 33.|fx=dark d=4
+30|c|The tomb is empty|Mary Magdalene|GOLGOTHA|JHN.20.16|Early on the first day of the week she takes him for the gardener, until he says her name.|fx=glow d=4
+30|c|The road to Emmaus|Two disciples|Jerusalem>EMMAUSL|LUK.24.15|A stranger walks with them for seven miles. They know him when he breaks the bread.|act=walk d=8
+30|c|Taken up|The eleven|Jerusalem>OLIVES|ACT.1.9|Forty days after Easter, on the Mount of Olives. "You will be my witnesses to the end of the earth."|act=walk fx=glow d=4.5
+@To the ends of the earth|The first church
+30|c|Pentecost|Peter|Jerusalem|ACT.2.4|Wind, tongues of fire, and pilgrims from fifteen lands each hear their own language.|fx=fire d=5
+33|c|Stephen|Stephen|Jerusalem|ACT.7.59|The first martyr. A young man named Saul guards the coats of those who throw the stones.|fx=dark d=5
+33|c|Philip on the desert road|Philip|Samaria>Jerusalem>GAZA|ACT.8.36|An Ethiopian official is reading Isaiah in his chariot. "Here is water. What stops me from being baptized?"|act=chariot
+34|c|The light near Damascus|Saul|Jerusalem>Shechem>Scythopolis>Damascus|ACT.9.3|He is on his way to arrest Christians. He is led into the city blind, and comes out as their preacher.|act=walk fx=glow
+40|c|Peter and the Roman|Peter|LYDDA>JOPPA>CAESAREA|ACT.10.34|A dream about unclean food, then a knock at the door. The first Gentile household is baptized.|act=walk
+45|c|They are first called Christians|Barnabas and Saul|TARSUS>ISSUS>ANTIOCHS|ACT.11.26|Antioch, third city of the empire, becomes the base for the missions.|act=walk
+47|c|First journey: Cyprus and Galatia|Paul and Barnabas|ANTIOCHS>SALAMIS>PAPHOS>PERGA>ANTIOCHP>ICONIUM>LYSTRA>DERBE|ACT.13.4|At Lystra they are taken for gods, then Paul is stoned and left for dead. He gets up and walks on.|act=ship
+49|c|The council at Jerusalem|Paul, Peter and James|ANTIOCHS>ARVAD>SIDON>PTOL>CAESAREA>Jerusalem|ACT.15.11|Must Gentiles keep the Law of Moses? The answer is no, and it changes everything.|act=walk
+50|c|Second journey: into Europe|Paul and Silas|ANTIOCHS>ISSUS>TARSUS>DERBE>LYSTRA>ANTIOCHP>TROAS>NEAPOLIS>PHILIPPI|ACT.16.9|A man in a vision says, "Come over to Macedonia." Lydia, a dealer in purple, is the first to believe.|act=walk
+50|c|Athens|Paul|PHILIPPI>THESSALONICA>BEREA>ATHENS|ACT.17.23|He finds an altar "to an unknown god" and talks about it on the hill of Ares.|act=walk
+51|c|Eighteen months in Corinth|Paul|ATHENS>MEGARA>CORINTH|ACT.18.11|He makes tents with Aquila and Priscilla. An inscription about the governor Gallio dates this stay.|act=walk
+54|c|The riot at Ephesus|Paul|ANTIOCHS>ISSUS>TARSUS>ANTIOCHP>EPHESUS|ACT.19.28|The makers of silver Artemis shrines are losing money. "Great is Artemis of the Ephesians!"|act=walk
+57|c|Arrested in the temple|Paul|EPHESUS>RHODES>TYRE>CAESAREA>Jerusalem|ACT.21.33|Friends beg him not to go. Roman soldiers pull him out of a mob.|act=ship
+59|c|Shipwreck|Paul, a prisoner|CAESAREA>SIDON>MYRA>FAIRHAVENS>MALTA|ACT.27.41|Fourteen days of storm with no sun or stars. All 276 people reach the beach alive.|act=ship fx=storm
+60|c|Paul in Rome|Paul|MALTA>SYRACUSE>RHEGIUM>PUTEOLI>ROME|ACT.28.16|Two years in a rented house with a guard. The book of Acts stops here.|act=ship
+64|t|Rome burns|Nero|ROME|1PE.4.12|Nero blames the Christians. Early tradition says Peter and Paul both died in these years.|fx=fire d=7
+70|t|The temple falls|Titus|CAESAREA>Jerusalem|LUK.21.6|Four legions, five months. "Not one stone will be left on another."|act=army fx=fire
+95|c|John on Patmos|John|EPHESUS>PATMOS|REV.1.9|Exiled to a small island, he is told to write down what he sees.|act=ship fx=glow
+95|c|Seven letters|A messenger|EPHESUS>SMYRNA>PERGAMUM>THYATIRA>SARDIS>PHILADELPHIA>LAODICEA|REV.1.11|The order of the seven churches follows the road a messenger would take.|act=one
+95|x|A new Jerusalem|John's vision|Jerusalem|REV.21.2|The last page: a city 12,000 furlongs each way, and the river of life. The garden of the first page is back.|fx=glow go=city d=40
